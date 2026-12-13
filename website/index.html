@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reel · Record, trim, and paste on your Mac</title>
+  <meta name="description" content="A tiny macOS menu bar app for the screen clips you share every day. Record an area or a window, trim it, speed it up, and paste a GIF or MP4 in a few seconds.">
+  <link rel="icon" href="img/favicon.png">
+  <link rel="preload" href="fonts/InstrumentSerif-Regular.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="hero">
+  <nav class="nav wrap">
+    <a href="./"><img src="img/wordmark.png" alt="Reel" width="72" height="43"></a>
+    <span class="spacer"></span>
+    <a href="#how" class="nav-link">How it works</a>
+    <a href="#finder" class="nav-link">Finder</a>
+    <a href="#privacy" class="nav-link">Privacy</a>
+    <a href="https://github.com/umate/reel" class="nav-link">GitHub</a>
+    <a href="https://github.com/umate/reel/releases/latest" class="btn btn-dark btn-small">Get Reel</a>
+  </nav>
+
+  <img class="app-icon" src="img/icon.png" alt="" width="168" height="168">
+  <h1>
+    Record, trim,<br>
+    and <span class="chip">paste.</span>
+  </h1>
+  <p class="lede">A tiny macOS menu bar app for the screen clips you share every day. Record an area or a window, trim it, speed it up, and paste a GIF or MP4 in a few seconds.</p>
+  <a href="https://github.com/umate/reel/releases/latest" class="btn btn-accent">Get Reel for Mac</a>
+</header>
+
+<main>
+  <section id="how" class="features wrap">
+    <div class="feature">
+      <div class="text">
+        <p class="eyebrow">01 · Record</p>
+        <h2>One keystroke to record.</h2>
+        <ul class="checks">
+          <li>Record an area or a single window</li>
+          <li>Screenshots go straight to your clipboard</li>
+          <li>Show clicks with an orange ring</li>
+        </ul>
+      </div>
+      <div class="visual" style="--w: 76.7%">
+        <img src="img/app-menu.svg" alt="Reel's menu bar popover with Area, Window and Screenshot buttons, Convert a file, and recent clips" width="491" height="584">
+      </div>
+    </div>
+
+    <div class="feature flip">
+      <div class="text">
+        <p class="eyebrow">02 · Edit</p>
+        <h2>Trim it, speed it up.</h2>
+        <ul class="checks">
+          <li>Trim with handles on a filmstrip</li>
+          <li>A 48 MB recording becomes a 2 MB clip</li>
+          <li>Speed up to 4×, audio keeps its pitch</li>
+        </ul>
+      </div>
+      <div class="visual" style="--w: 113.75%">
+        <img src="img/app-editor.svg" alt="Reel's editor with a video preview, a filmstrip trimmer and Save and Copy buttons" width="728" height="625">
+      </div>
+    </div>
+
+    <div class="feature">
+      <div class="text">
+        <p class="eyebrow">03 · Paste</p>
+        <h2>Paste. It plays.</h2>
+        <ul class="checks">
+          <li>Copy puts the file on your clipboard</li>
+          <li>Drop it into Slack, Linear or GitHub</li>
+          <li>No save dialog, no upload, no link</li>
+        </ul>
+      </div>
+      <div class="visual" style="--w: 79.2%">
+        <img src="img/app-export.svg" alt="A Copied notification, and the GIF pasted into a chat message" width="507" height="508">
+      </div>
+    </div>
+
+    <div id="finder" class="feature flip">
+      <div class="text">
+        <p class="eyebrow">Also · From Finder</p>
+        <h2>Right-click any video.</h2>
+        <ul class="checks">
+          <li>Right-click any video › Quick Actions › Reel</li>
+          <li>Convert several files at once</li>
+          <li>Originals are kept, nothing is overwritten</li>
+        </ul>
+      </div>
+      <div class="visual peach" style="--w: 93.9%">
+        <img src="img/app-convert.svg" alt="Reel's Converting window at 62%, about 16 seconds left" width="601" height="432">
+      </div>
+    </div>
+  </section>
+
+  <section id="privacy" class="wrap">
+    <div class="band">
+      <div class="band-head">
+        <p class="band-eyebrow">Private by design</p>
+        <h2>Your screen stays on your Mac.</h2>
+      </div>
+      <div class="points">
+        <div>
+          <h3>No tracking</h3>
+          <p>No analytics, no telemetry, no account. Reel never phones home.</p>
+        </div>
+        <div>
+          <h3>Processed on device</h3>
+          <p>Recording, trimming and encoding all run locally with ffmpeg. Nothing is uploaded.</p>
+        </div>
+        <div>
+          <h3>Open source</h3>
+          <p>Every line is public. Read it, build it yourself, or change it to fit how you work.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <div class="final">
+      <h2>Your next bug report deserves a GIF.</h2>
+      <a href="https://github.com/umate/reel/releases/latest" class="btn btn-dark">Get Reel for Mac</a>
+      <div class="meta">
+        <p>macOS 15+ · Apple Silicon · no account, no upload</p>
+        <p class="small">Needs ffmpeg (<code>brew install ffmpeg</code>). Reel isn't notarized yet, so the first time, right-click the app and choose Open.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer wrap">
+  <span class="brand">
+    <img src="img/wordmark.png" alt="Reel" width="55" height="33">
+    <span class="tagline">Record → trim → paste, on your Mac.</span>
+  </span>
+  <span class="spacer"></span>
+  <a href="https://github.com/umate/reel">GitHub</a>
+  <a href="https://github.com/umate/reel/releases">Releases</a>
+  <a href="https://github.com/umate/reel/issues/new">Report an issue</a>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,17 @@
+# Build output, and the Xcode project XcodeGen generates from project.yml
+build/
+*.xcodeproj/
+xcuserdata/
+
+# macOS
+.DS_Store
+
+# Local tooling
+.playwright-mcp/
+.wrangler/
+node_modules/
+
+# Design and marketing material, kept local for now
+docs/design/
+website-export/
+AGENTS.md

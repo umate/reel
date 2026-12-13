@@ -1,0 +1,95 @@
+name: Reel
+options:
+  bundleIdPrefix: com.art
+  deploymentTarget:
+    macOS: "15.0"
+settings:
+  base:
+    # Ad-hoc by default so anyone can build. The Makefile signs with Apple Development when DEVELOPMENT_TEAM is set.
+    CODE_SIGN_STYLE: Manual
+    CODE_SIGN_IDENTITY: "-"
+
+targets:
+  # The app does all the work. Each Finder Quick Action is a tiny extension that hands it the file.
+  Reel:
+    type: application
+    platform: macOS
+    sources:
+      - path: Reel
+      - path: Reel/Fonts
+        type: folder
+        buildPhase: resources
+    dependencies:
+      - target: GIFAction
+      - target: MP4Action
+      - target: TrimAction
+    info:
+      path: Reel/Info.plist
+      properties:
+        CFBundleDisplayName: Reel
+        LSUIElement: true # menu bar app, no Dock icon
+        ATSApplicationFontsPath: Fonts
+        NSMicrophoneUsageDescription: Reel records your microphone when Mic is on in the recording toolbar.
+        CFBundleURLTypes:
+          - CFBundleURLName: com.art.Reel
+            CFBundleURLSchemes: [reel]
+    settings:
+      base:
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+
+  GIFAction:
+    templates: [QuickAction]
+    templateAttributes: { label: Reel → GIF, preset: gif }
+  MP4Action:
+    templates: [QuickAction]
+    templateAttributes: { label: Reel → MP4, preset: mp4 }
+  TrimAction:
+    templates: [QuickAction]
+    templateAttributes: { label: Reel → Trim…, preset: trim }
+
+  ReelTests:
+    type: bundle.unit-test
+    platform: macOS
+    sources: [ReelTests]
+    dependencies:
+      - target: Reel
+    settings:
+      base:
+        TEST_HOST: $(BUILT_PRODUCTS_DIR)/Reel.app/Contents/MacOS/Reel
+        BUNDLE_LOADER: $(TEST_HOST)
+        GENERATE_INFOPLIST_FILE: YES
+
+schemes:
+  Reel:
+    build:
+      targets: { Reel: all }
+    test:
+      targets: [ReelTests]
+
+targetTemplates:
+  QuickAction:
+    type: app-extension
+    platform: macOS
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.art.Reel.${target_name}
+    sources: [QuickAction/ActionRequestHandler.swift]
+    entitlements:
+      path: QuickAction/QuickAction.entitlements
+      properties:
+        com.apple.security.app-sandbox: true # required for extensions
+    info:
+      path: QuickAction/${target_name}-Info.plist
+      properties:
+        CFBundleDisplayName: ${label} # the Quick Actions menu label
+        ReelPreset: ${preset}
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.services
+          NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).ActionRequestHandler
+          NSExtensionAttributes:
+            NSExtensionServiceRoleType: NSExtensionServiceRoleTypeEditor
+            NSExtensionServiceAllowsFinderPreviewItem: true
+            NSExtensionServiceFinderPreviewIconName: NSActionTemplate
+            NSExtensionActivationRule: >-
+              SUBQUERY(extensionItems, $e, SUBQUERY($e.attachments, $a,
+              ANY $a.registeredTypeIdentifiers UTI-CONFORMS-TO "public.movie").@count >= 1).@count >= 1
