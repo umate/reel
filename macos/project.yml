@@ -8,6 +8,11 @@ settings:
     # Ad-hoc by default so anyone can build. The Makefile signs with Apple Development when DEVELOPMENT_TEAM is set.
     CODE_SIGN_STYLE: Manual
     CODE_SIGN_IDENTITY: "-"
+    MARKETING_VERSION: "1.0" # `make release VERSION=x.y` overrides it
+    CURRENT_PROJECT_VERSION: "1"
+  configs:
+    Release:
+      ENABLE_HARDENED_RUNTIME: YES # notarization requires it; Debug stays off so test bundles can load
 
 targets:
   # The app does all the work. Each Finder Quick Action is a tiny extension that hands it the file.
@@ -23,10 +28,16 @@ targets:
       - target: GIFAction
       - target: MP4Action
       - target: TrimAction
+    entitlements:
+      path: Reel/Reel.entitlements
+      properties:
+        com.apple.security.device.audio-input: true # the hardened runtime blocks the mic without it
     info:
       path: Reel/Info.plist
       properties:
         CFBundleDisplayName: Reel
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         LSUIElement: true # menu bar app, no Dock icon
         ATSApplicationFontsPath: Fonts
         NSMicrophoneUsageDescription: Reel records your microphone when Mic is on in the recording toolbar.
@@ -82,6 +93,8 @@ targetTemplates:
       path: QuickAction/${target_name}-Info.plist
       properties:
         CFBundleDisplayName: ${label} # the Quick Actions menu label
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         ReelPreset: ${preset}
         NSExtension:
           NSExtensionPointIdentifier: com.apple.services

@@ -22,6 +22,22 @@ test:
 	xcodegen generate --quiet --spec macos/project.yml
 	xcodebuild test -project macos/Reel.xcodeproj -scheme Reel -derivedDataPath build -quiet $(SIGN)
 
+# Signed, notarized download on GitHub Releases: `make release VERSION=1.1`. Needs DEVELOPMENT_TEAM, a Developer ID
+# Application certificate, and notary credentials stored once with
+# `xcrun notarytool store-credentials reel-notary --apple-id <email> --team-id <team>`.
+release:
+	@test -n "$(VERSION)" -a -n "$(DEVELOPMENT_TEAM)" || { echo "usage: DEVELOPMENT_TEAM=<team> make release VERSION=1.1"; exit 1; }
+	xcodegen generate --quiet --spec macos/project.yml
+	xcodebuild -project macos/Reel.xcodeproj -scheme Reel -configuration Release -derivedDataPath build -quiet \
+		CODE_SIGN_IDENTITY="Developer ID Application" DEVELOPMENT_TEAM=$(DEVELOPMENT_TEAM) OTHER_CODE_SIGN_FLAGS=--timestamp \
+		MARKETING_VERSION=$(VERSION) CURRENT_PROJECT_VERSION=$(VERSION)
+	rm -f build/Reel-$(VERSION).zip
+	ditto -c -k --keepParent "$(BUILT)" build/Reel-$(VERSION).zip
+	xcrun notarytool submit build/Reel-$(VERSION).zip --keychain-profile reel-notary --wait
+	xcrun stapler staple "$(BUILT)" # fails unless Apple accepted the upload
+	rm build/Reel-$(VERSION).zip && ditto -c -k --keepParent "$(BUILT)" build/Reel-$(VERSION).zip # re-zip with the ticket
+	gh release create v$(VERSION) build/Reel-$(VERSION).zip --title "Reel $(VERSION)" --generate-notes
+
 # Landing page: static files in website/, served by Cloudflare Pages. First run asks you to log in to Cloudflare.
 site:
 	npx wrangler pages deploy website --project-name reel
