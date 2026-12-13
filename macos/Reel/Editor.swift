@@ -115,6 +115,8 @@ import UniformTypeIdentifiers
     func copy() {
         export { out in
             copyToPasteboard(out)
+            Toast.done("Copied", out)
+            self.close()
             return .init(title: "Copied", file: out, canReveal: false)
         }
     }

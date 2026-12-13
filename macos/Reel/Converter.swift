@@ -14,7 +14,7 @@ struct ExportOptions: Equatable {
     var loop = true                  // GIF only
     var speed = 1.0                  // playback speed; 2 = twice as fast
 
-    static let speeds = [0.5, 0.75, 1, 1.5, 2, 3, 4] // the editor's Speed stops
+    static let speeds = [0.5, 0.75, 1, 1.25, 1.5, 2, 3, 4] // the editor's Speed stops
 
     static let quickGIF = ExportOptions(format: .gif, maxWidth: 720, fps: 15)
     static let quickMP4 = ExportOptions(format: .mp4, maxWidth: 1920)
