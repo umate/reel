@@ -1,4 +1,4 @@
-/* Reel landing page. Design: website-export/ (Pencil). Colours and sizes come from it. */
+/* Reel landing page. Layout and sizes from website-export/ (Pencil); colours match macos/Reel/Theme.swift. */
 
 @font-face {
   font-family: "Instrument Serif";
@@ -13,14 +13,14 @@
 }
 
 :root {
-  --bg: #F3ECE2;
-  --ink: #2A201A;
-  --muted: #8A7766;
-  --accent: #E2622F;
-  --accent-edge: #B84F27;
-  --peach: #F7DDCF;
-  --panel: #E7DCCD;
-  --line: #DFD2C1;
+  --bg: #F6F8F4;
+  --ink: #1F2F2B;
+  --muted: #7D8A85;
+  --accent: #2F8A4F;
+  --accent-edge: #1F6538;
+  --lime: #F3FBCF;
+  --panel: #E9EFE6;
+  --line: #D3DDD0;
   --serif: "Instrument Serif", Georgia, serif;
   --sans: -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
   --mono: ui-monospace, "SF Mono", Menlo, monospace;
@@ -49,8 +49,8 @@ p { margin: 0; }
   transition: transform .08s, border-bottom-width .08s;
 }
 .btn:active { transform: translateY(2px); border-bottom-width: 2px; margin-bottom: 2px; }
-.btn-accent { background: var(--accent); border-color: var(--accent-edge); color: #fff; box-shadow: 0 8px 20px #E2622F40, inset 0 1px 0 #FFFFFF40; }
-.btn-dark { background: var(--ink); border-color: #000; color: var(--bg); box-shadow: 0 8px 20px #2A201A33, inset 0 1px 0 #FFFFFF40; }
+.btn-accent { background: var(--accent); border-color: var(--accent-edge); color: #fff; box-shadow: 0 8px 20px #2F8A4F40, inset 0 1px 0 #FFFFFF40; }
+.btn-dark { background: var(--ink); border-color: #000; color: var(--bg); box-shadow: 0 8px 20px #1F2F2B33, inset 0 1px 0 #FFFFFF40; }
 .btn-small { padding: 10px 18px; font-size: 14px; }
 
 /* Hero */
@@ -61,12 +61,12 @@ p { margin: 0; }
   gap: 32px;
   padding-bottom: 120px;
   text-align: center;
-  background: linear-gradient(180deg, #F4CDB9 0%, #EDB094 55%, var(--bg) 100%);
+  background: linear-gradient(180deg, #EAF5DC 0%, #D4EBC3 55%, var(--bg) 100%);
 }
 .nav { display: flex; align-items: center; gap: 28px; width: 100%; padding-block: 24px; margin-bottom: 40px; }
 .nav-link { font-size: 15px; }
 .nav-link:hover { color: var(--accent-edge); }
-.app-icon { width: 168px; border-radius: 38px; box-shadow: 0 24px 56px #8E3D1F33; }
+.app-icon { width: 168px; border-radius: 38px; box-shadow: 0 24px 56px #1F3D2E33; }
 h1 { font-size: clamp(60px, 8.9vw, 128px); line-height: .95; letter-spacing: -0.02em; }
 .chip {
   display: inline-block;
@@ -74,13 +74,13 @@ h1 { font-size: clamp(60px, 8.9vw, 128px); line-height: .95; letter-spacing: -0.
   padding: .06em .27em .1em;
   border-radius: 999px;
   background: var(--ink);
-  color: #EEB49A;
+  color: #EAF98F;
   font-size: .8125em;
   font-style: italic;
   line-height: 1;
   transform: rotate(2deg);
 }
-.lede { max-width: 600px; padding-inline: 20px; font-size: 20px; line-height: 30px; color: #2A201AB3; }
+.lede { max-width: 600px; padding-inline: 20px; font-size: 20px; line-height: 30px; color: #1F2F2BB3; }
 
 /* Features: text beside a mockup, alternating sides. */
 .features { display: flex; flex-direction: column; gap: 120px; padding-block: 120px; }
@@ -99,7 +99,7 @@ h2 { font-size: clamp(40px, 4.5vw, 64px); line-height: 1; }
   width: 22px;
   height: 22px;
   border-radius: 50%;
-  background: var(--peach) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23B84F27' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center / 13px no-repeat;
+  background: var(--lime) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231F6538' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center / 13px no-repeat;
 }
 /* Each mockup SVG carries its own shadow margin, so it's sized by --w (natural width / 640) and may overflow the panel. */
 .visual {
@@ -111,18 +111,18 @@ h2 { font-size: clamp(40px, 4.5vw, 64px); line-height: 1; }
   background: var(--panel);
   overflow: hidden;
 }
-.visual.peach { background: var(--peach); }
+.visual.lime { background: var(--lime); }
 .visual img { flex: none; width: var(--w); max-width: none; }
 
 /* Privacy band */
 .band { display: flex; flex-direction: column; gap: 56px; padding: clamp(40px, 5.5vw, 80px) clamp(24px, 5vw, 72px); border-radius: 32px; background: var(--ink); color: var(--bg); }
 .band-head { display: flex; flex-direction: column; gap: 16px; }
-.band-eyebrow { color: #EEB49A; font: 13px var(--mono); letter-spacing: 1px; text-transform: uppercase; }
+.band-eyebrow { color: #EAF98F; font: 13px var(--mono); letter-spacing: 1px; text-transform: uppercase; }
 .band h2 { font-size: clamp(44px, 5vw, 72px); }
 .points { display: grid; grid-template-columns: repeat(3, 1fr); gap: 48px; }
 .points > div { display: flex; flex-direction: column; gap: 14px; padding-top: 24px; border-top: 1px solid #FFFFFF26; }
 .points h3 { font-size: 32px; line-height: 1.1; }
-.points p { color: #B49A80; font-size: 16px; }
+.points p { color: #93A39C; font-size: 16px; }
 
 /* Final call to action */
 .final {

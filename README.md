@@ -1,4 +1,4 @@
-<img src="docs/icons/reel-wordmark-light.png" alt="Reel" width="120">
+<img src="website/img/wordmark.png" alt="Reel" width="120">
 
 A tiny macOS menu bar app for the screen clips you share every day. Record an area or a window, trim it, speed it up, and paste a GIF or MP4 in a few seconds. You can also convert any video from Finder.
 
@@ -15,6 +15,24 @@ A tiny macOS menu bar app for the screen clips you share every day. Record an ar
 - **Editor:** trim on a filmstrip, then export MP4, GIF or WebM at 480/720/1080 px, 10–30 fps and 0.5–4× speed. Save, or Copy to paste straight into Slack, Linear or GitHub.
 - **Finder Quick Actions:** right-click any video › Quick Actions › Reel → GIF, Reel → MP4 or Reel → Trim…
 - **Local only:** no account, no upload, no analytics. Recordings and screenshots go to `~/Documents/Reel`.
+
+## Download
+
+Get the signed, notarized zip from [Releases](https://github.com/umate/reel/releases/latest), unzip it and move Reel to Applications. You still need `brew install ffmpeg`.
+
+## Design
+
+Forest green and lime on a cool mint-white paper, with Instrument Serif for display type and raised "key-cap" buttons. Dark mode is a deep forest inversion and follows the system.
+
+| Token | Light | Dark | Use |
+|---|---|---|---|
+| paper | `#F6F8F4` | `#1C2B27` | window background |
+| card | `#E9EFE6` | `#263732` | cards, tracks |
+| ink | `#1F2F2B` | `#EEF3EC` | text |
+| accent | `#2F8A4F` | `#3F9D5E` | record, primary buttons, trim handles, click rings |
+| lime | `#D9EE6A` | `#CFE36A` | selected options, hover borders |
+
+The full palette is in [`macos/Reel/Theme.swift`](macos/Reel/Theme.swift); the website uses the same colours in [`website/style.css`](website/style.css).
 
 ## Requirements
 
@@ -39,6 +57,14 @@ make install
 
 On first use Reel asks for **Screen Recording**, **Microphone** (only when the mic is on) and access to **Documents**.
 
+## Release
+
+```sh
+make release VERSION=1.1   # Developer ID signing, notarization, then a GitHub release with the zip
+```
+
+It needs a Developer ID Application certificate, `DEVELOPMENT_TEAM`, and notary credentials stored once with `xcrun notarytool store-credentials reel-notary`. Use patch versions for fixes, minor for features, major for breaking changes, and never reuse a published version.
+
 ## Tests
 
 ```sh
@@ -56,7 +82,7 @@ The tests encode real clips with ffmpeg, check the Quick Action hand-off, the ed
 | `macos/QuickAction/` | The Finder Quick Action extension, one target per menu item |
 | `macos/ReelTests/` | Unit and snapshot tests |
 | `website/` | Static landing page (`make site` deploys it to Cloudflare Pages) |
-| `docs/icons/` | App icon, menu bar glyph and wordmark |
+| `docs/icons/` | App icon source PNGs (16–512 px) |
 
 ## License
 
