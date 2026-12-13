@@ -1,0 +1,6 @@
+// Cloudflare Workers serves the static landing page in website/ (no Worker script). Deploys on push to main.
+{
+  "name": "reel",
+  "compatibility_date": "2026-12-13",
+  "assets": { "directory": "./website" }
+}

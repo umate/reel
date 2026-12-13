@@ -81,7 +81,7 @@ The tests encode real clips with ffmpeg, check the Quick Action hand-off, the ed
 | `macos/Reel/` | The app: menu bar, capture, recorder, editor, ffmpeg converter |
 | `macos/QuickAction/` | The Finder Quick Action extension, one target per menu item |
 | `macos/ReelTests/` | Unit and snapshot tests |
-| `website/` | Static landing page (`make site` deploys it to Cloudflare Pages) |
+| `website/` | Static landing page, served by Cloudflare Workers via `wrangler.jsonc`; pushes to `main` deploy it |
 | `docs/icons/` | App icon source PNGs (16–512 px) |
 
 ## License

@@ -39,6 +39,7 @@ release:
 	rm build/Reel-$(VERSION).zip && ditto -c -k --keepParent "$(BUILT)" build/Reel-$(VERSION).zip # re-zip with the ticket
 	GH_TOKEN=$$(gh auth token --user umate) gh release create v$(VERSION) build/Reel-$(VERSION).zip --title "Reel $(VERSION)" --generate-notes
 
-# Landing page: static files in website/, served by Cloudflare Pages. First run asks you to log in to Cloudflare.
+# Landing page: static files in website/, served by Cloudflare Workers (wrangler.jsonc). Pushes to main deploy it;
+# this deploys by hand. First run asks you to log in to Cloudflare.
 site:
-	npx wrangler pages deploy website --project-name reel
+	npx wrangler deploy
