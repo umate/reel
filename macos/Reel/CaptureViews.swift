@@ -147,8 +147,8 @@ private struct CaptureToolbar: View {
     @Bindable var session: CaptureSession
     var record: () -> Void
     var cancel: () -> Void
-    private let micName = AVCaptureDevice.default(for: .audio)?.localizedName
-        .replacingOccurrences(of: " Microphone", with: " Mic") ?? "Microphone"
+    private let mics = AVCaptureDevice.DiscoverySession(deviceTypes: [.microphone, .external], mediaType: .audio,
+                                                        position: .unspecified).devices
 
     var body: some View {
         HStack(spacing: 6) {
@@ -174,7 +174,7 @@ private struct CaptureToolbar: View {
             }
             divider
             if !session.photo {
-                toggle(session.mic ? "mic" : "mic.slash", micName, isOn: $session.mic)
+                micButton
                 Toggle("Show clicks", isOn: $session.showClicks).toggleStyle(CheckboxStyle())
                     .padding(.horizontal, 8).frame(height: 32)
                 divider
@@ -210,15 +210,41 @@ private struct CaptureToolbar: View {
 
     private var divider: some View { Rectangle().fill(Color.card).frame(width: 1, height: 22).padding(.horizontal, 4) }
 
-    private func toggle(_ icon: String, _ title: String, isOn: Binding<Bool>) -> some View {
-        Button { isOn.wrappedValue.toggle() } label: {
-            HStack(spacing: 6) {
-                Image(systemName: icon).font(.system(size: 13))
-                Text(title).font(.system(size: 13))
+    private var micButton: some View {
+        let picked = session.micID.flatMap { id in mics.first { $0.uniqueID == id } } // nil: unplugged or never picked
+        let name = (picked ?? microphone(nil))?.localizedName.replacingOccurrences(of: " Microphone", with: " Mic") ?? "Microphone"
+        return HStack(spacing: 0) {
+            Button { session.mic.toggle() } label: {
+                HStack(spacing: 6) {
+                    Image(systemName: session.mic ? "mic" : "mic.slash").font(.system(size: 13))
+                    Text(name).font(.system(size: 13))
+                }
+                .padding(.leading, 10).padding(.trailing, 8).frame(height: 32).contentShape(Rectangle())
             }
-            .padding(.horizontal, 10).frame(height: 32)
+            .buttonStyle(.plain)
+            Rectangle().fill(Color.line).frame(width: 1, height: 18)
+            Menu {
+                Picker("Microphone", selection: Binding(
+                    get: { session.mic ? picked?.uniqueID ?? "" : "off" },
+                    set: {
+                        session.mic = $0 != "off"
+                        if session.mic { session.micID = $0.isEmpty ? nil : $0 }
+                    })) {
+                    Text("System default · \(microphone(nil)?.localizedName ?? "none")").tag("")
+                    Divider()
+                    ForEach(mics, id: \.uniqueID) { Text($0.localizedName).tag($0.uniqueID) }
+                    Divider()
+                    Text("No microphone").tag("off")
+                }
+                .pickerStyle(.inline).labelsHidden()
+            } label: {
+                Image(systemName: "chevron.down").font(.system(size: 10, weight: .semibold))
+            }
+            .menuStyle(.borderlessButton).menuIndicator(.hidden).fixedSize()
+            .padding(.horizontal, 8).frame(height: 32).contentShape(Rectangle())
+            .help("Choose microphone")
         }
-        .buttonStyle(RaisedButtonStyle(kind: isOn.wrappedValue ? .selected : .plain))
+        .modifier(Raised(kind: session.mic ? .selected : .plain))
     }
 }
 

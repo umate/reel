@@ -41,6 +41,10 @@ struct PickableWindow: Equatable {
     var hoveredWindow: PickableWindow?
     var pickedWindow: PickableWindow?
     var mic = false // off at the start of every recording
+    /// The mic picked in the toolbar's list; nil follows the macOS default input.
+    var micID = UserDefaults.standard.string(forKey: "micID") {
+        didSet { UserDefaults.standard.set(micID, forKey: "micID") }
+    }
     var showClicks = UserDefaults.standard.object(forKey: "showClicks") as? Bool ?? true {
         didSet { UserDefaults.standard.set(showClicks, forKey: "showClicks") }
     }
@@ -160,7 +164,7 @@ struct PickableWindow: Equatable {
             let points = sourceRect?.size ?? filter.contentRect.size
             let pixels = CGSize(width: points.width * CGFloat(filter.pointPixelScale), height: points.height * CGFloat(filter.pointPixelScale))
             if session.photo { return try await screenshot(filter, sourceRect, pixels) }
-            let recorder = try Recorder(filter: filter, sourceRect: sourceRect, pixelSize: pixels, mic: session.mic,
+            let recorder = try Recorder(filter: filter, sourceRect: sourceRect, pixelSize: pixels, mic: session.mic, micID: session.micID,
                                         url: try outputURL("Reel Recording", "mov"))
             try await recorder.start()
             guard self.session === session else { // cancelled (esc) while starting: discard what we began

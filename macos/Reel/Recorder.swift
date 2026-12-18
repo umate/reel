@@ -32,6 +32,11 @@ struct Timeline {
     func end(at now: CMTime) -> CMTime { (isPaused ? pausedAt : now) - offset }
 }
 
+/// The mic with this `uniqueID`, or the macOS default input when it's nil or unplugged.
+func microphone(_ id: String?) -> AVCaptureDevice? {
+    id.flatMap(AVCaptureDevice.init(uniqueID:)) ?? AVCaptureDevice.default(for: .audio)
+}
+
 /// Records an SCStream (screen) plus the microphone into a .mov with AVAssetWriter.
 /// All mutable state lives on `queue`, which is also where both captures deliver their buffers.
 final class Recorder: NSObject, SCStreamOutput, SCStreamDelegate, AVCaptureAudioDataOutputSampleBufferDelegate, @unchecked Sendable {
@@ -52,7 +57,7 @@ final class Recorder: NSObject, SCStreamOutput, SCStreamDelegate, AVCaptureAudio
     private var lastFrame: CMSampleBuffer? // already retimed
 
     /// `pixelSize` must match the stream's output size; it's rounded down to even for H.264.
-    init(filter: SCContentFilter, sourceRect: CGRect?, pixelSize: CGSize, mic: Bool, url: URL) throws {
+    init(filter: SCContentFilter, sourceRect: CGRect?, pixelSize: CGSize, mic: Bool, micID: String? = nil, url: URL) throws {
         self.url = url
         let width = Int(pixelSize.width) & ~1, height = Int(pixelSize.height) & ~1
 
@@ -83,7 +88,7 @@ final class Recorder: NSObject, SCStreamOutput, SCStreamDelegate, AVCaptureAudio
             writer.add(input)
             audio = input
 
-            guard let device = AVCaptureDevice.default(for: .audio) else { throw ReelError(errorDescription: "No microphone found") }
+            guard let device = microphone(micID) else { throw ReelError(errorDescription: "No microphone found") }
             let session = AVCaptureSession()
             let deviceInput = try AVCaptureDeviceInput(device: device)
             micOutput.audioSettings = [
